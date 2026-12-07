@@ -1,4 +1,6 @@
-# QuickSell — SPT 4.1.x
+# QuickSell — SPT 4.1.x / SPT 5 port preview
+
+> **SPT 5 status:** The `spt-5-port-preview` branch contains an experimental update of the server component only. The client DLL and its EFT UI/Harmony patches are still the SPT 4.1 build and are **not SPT 5 compatible**. Do not install the 4.1 client DLL on SPT 5. See [docs/SPT5_PORT_STATUS.md](docs/SPT5_PORT_STATUS.md). The `main` branch remains the stable SPT 4.1 line.
 
 **Fast trader and flea selling for SPT, with price tooltips, multi-select support, safe flea pricing, and low-overhead caching.**
 
