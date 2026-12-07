@@ -49,11 +49,11 @@ dotnet build QuickSell-Server/QuickSell.Server.csproj -c Release -p:DeployOnBuil
 
 The SPT 5 preview packages are pinned deliberately. Update all three package references together when the SPT 5 release SDK becomes available.
 
-**Validation not yet completed:** this environment does not have the .NET SDK installed, so I could not run the compiler. I also could not launch an SPT 5 server/client here. The API check above is a source-level comparison, not a successful build or an in-game compatibility claim.
+**Build validation:** [GitHub Actions run #1](https://github.com/black-hawk95/BlackHawk-QuickSell/actions/runs/47886427468) completed successfully on 2026-12-07. It restored the SPT 5 preview packages and compiled `QuickSell.Server.csproj` with .NET 10. This verifies compilation only. I did not launch an SPT 5 server/client, so runtime compatibility is still unverified.
 
 ## Next steps
 
-1. Build the server project with the .NET 10 SDK and resolve any compiler diagnostics from the final package set.
+1. Rebuild against the final SPT 5 package set when it is published, and update the package pins together.
 2. Run an SPT 5 server and confirm QuickSell loads without a version-mismatch warning.
 3. Request `/quicksell/getFleaPrices` and confirm it returns the complete price dictionary.
 4. Port the client plugin against the SPT 5 client assemblies and the loader actually shipped with SPT 5.
