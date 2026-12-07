@@ -7,9 +7,9 @@ namespace BlackHawk.QuickSell.Server
     /// <summary>
     /// Mod identity.
     ///
-    /// IModMetadata is an INTERFACE in 4.1 (it was the abstract record AbstractModMetadata in 4.0),
-    /// so every member has to be implemented here and none of them are overrides. IsBundleMod is
-    /// gone - the server looks for a bundles.json in the mod folder instead of trusting a flag.
+    /// IModMetadata is an interface in the SPT 5 server SDK,
+    /// so every member has to be implemented here and none of them are overrides. Bundle metadata
+    /// is handled by the server from the mod folder rather than a flag on this interface.
     ///
     /// ModGuid and Version must match the client plugin exactly: the Forge requires every version
     /// declared within one mod to agree, and the shared GUID is how the two halves are recognised
@@ -22,9 +22,8 @@ namespace BlackHawk.QuickSell.Server
         public string Author { get; init; } = "BlackHawk";
         public Version Version { get; init; } = new("4.3.0");
 
-        // Pinned to 4.1.3 and above within 4.1. The server refuses to load a mod built against a
-        // different core version, so this should track what it was actually built and tested on.
-        public Range SptVersion { get; init; } = new(">=4.1.3 <4.2.0");
+        // Target the SPT 5.0 line. Keep this range aligned with the actual SPT 5 server version.
+        public Range SptVersion { get; init; } = new(">=5.0.0 <5.1.0");
 
         public string License { get; init; } = "MIT";
         public string Url { get; init; } = "https://github.com/TadMaj/Tarkov-QuickSell";
