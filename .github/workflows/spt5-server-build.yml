@@ -1,0 +1,32 @@
+name: Build SPT 5 QuickSell server preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - spt-5-port-preview
+    paths:
+      - "QuickSell-Server/**"
+      - "docs/SPT5_PORT_STATUS.md"
+      - ".github/workflows/spt5-server-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-server:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore SPT 5 preview dependencies
+        run: dotnet restore QuickSell-Server/QuickSell.Server.csproj
+
+      - name: Build server component
+        run: dotnet build QuickSell-Server/QuickSell.Server.csproj -c Release --no-restore -p:DeployOnBuild=false
